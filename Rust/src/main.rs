@@ -2,21 +2,19 @@ mod year2015;
 mod year2020;
 
 fn main() {
-    println!("=== YEAR 2015 ===");
     run_year(&year2015::YEAR);
-    println!("=== YEAR 2020 ===");
     run_year(&year2020::YEAR);
 }
 
 fn run_year(year: &Year) {
+    println!("=== YEAR {} ===", year.number);
     year.days.iter().enumerate().for_each(|(day, Day(part1, part2))| {
-        println!("Day {}:", day + 1);
-        println!("Part 1: {}", part1());
-        println!("Part 2: {}", part2());
+        println!("Day {:>2}: Part 1: {:<15}  Part 2: {}", day + 1, part1(), part2());
     })
 }
 
 pub struct Year<'a> {
+    pub number: u32,
     pub days: &'a[Day],
 }
 

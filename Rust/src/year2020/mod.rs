@@ -10,10 +10,14 @@ mod day09;
 mod day10;
 mod day11;
 mod day12;
+mod day13;
+mod day14;
+mod day15;
 
 use crate::{Day, Year};
 
 pub static YEAR: Year = Year {
+    number: 2020,
     days: &[
         Day(day01::part_1, day01::part_2),
         Day(day02::part_1, day02::part_2),
@@ -27,5 +31,8 @@ pub static YEAR: Year = Year {
         Day(day10::part_1, day10::part_2),
         Day(day11::part_1, day11::part_2),
         Day(day12::part_1, day12::part_2),
+        Day(day13::part_1, day13::part_2),
+        Day(day14::part_1, day14::part_2),
+        Day(day15::part_1, day15::part_2),
     ],
 };

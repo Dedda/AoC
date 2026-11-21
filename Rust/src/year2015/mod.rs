@@ -18,6 +18,7 @@ pub mod day15;
 pub mod day16;
 
 pub static YEAR: Year = Year{
+    number: 2015,
     days: &[
         Day(day01::part_1, day01::part_2),
         Day(day02::part_1, day02::part_2),
