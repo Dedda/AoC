@@ -11,4 +11,10 @@ package Geom is
       Z : Integer;
    end record;
 
+   function "=" (A, B : Point_2D) return Boolean;
+   function "=" (A, B : Point_3D) return Boolean;
+
+   function "<" (A, B : Point_2D) return Boolean;
+   function "<" (A, B : Point_3D) return Boolean;
+
 end Geom;
