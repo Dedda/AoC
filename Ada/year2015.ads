@@ -13,5 +13,6 @@ private
    function Day2_2 return Unbounded_String;
    function Day3_1 return Unbounded_String;
    function Day3_2 return Unbounded_String;
-   
+   function Day4_1 return Unbounded_String;
+   function Day4_2 return Unbounded_String;
 end Year2015;

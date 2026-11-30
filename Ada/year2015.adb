@@ -1,9 +1,11 @@
 with Ada.Containers.Ordered_Sets;
 with Ada.Containers.Vectors; use Ada.Containers;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+with Ada.Strings.Fixed;
 with Ada.Text_IO; use Ada.Text_IO;
 with Geom;
 with Year2015.Day2;
+with GNAT.MD5;
 
 package body Year2015 is
 
@@ -11,18 +13,10 @@ package body Year2015 is
       Days : Helpers.Year_Container.Vector;
       This_Year : Helpers.Year;
    begin      
-      Days.Append((
-         Part_1 => Day1_1'Access, 
-         Part_2 => Day1_2'Access
-      ));
-      Days.Append((
-         Part_1 => Day2_1'Access, 
-         Part_2 => Day2_2'Access
-      ));
-      Days.Append((
-         Part_1 => Day3_1'Access,
-         Part_2 => Day3_2'Access
-      ));
+      Days.Append ((Part_1 => Day1_1'Access, Part_2 => Day1_2'Access));
+      Days.Append ((Part_1 => Day2_1'Access, Part_2 => Day2_2'Access));
+      Days.Append ((Part_1 => Day3_1'Access, Part_2 => Day3_2'Access));
+      Days.Append ((Part_1 => Day4_1'Access, Part_2 => Day4_2'Access));
       This_Year := (
          Number => 2015,
          Days => Days
@@ -171,5 +165,47 @@ package body Year2015 is
       end loop;
       return To_Unbounded_String (Houses.Length'Image);
    end Day3_2;
+
+   function Day4_1 return Unbounded_String is
+      F : File_Type;
+      Input : String (1..8);
+      Length : Integer;
+      Hash : GNAT.MD5.Message_Digest;
+      Message : Unbounded_String;
+   begin
+      Open (F, In_File, "../input/2015/04.txt");
+      Get_Line (F, Input, Length);
+      Close (F);
+      for I in 0..Positive'Last loop
+         Message := To_Unbounded_String (Input);
+         Append (Message, Ada.Strings.Fixed.Trim(I'Image, Ada.Strings.Left));
+         Hash := GNAT.MD5.Digest (To_String(Message));
+         if Hash (1..5) = "00000" then
+            return To_Unbounded_String (I'Image);
+         end if;
+      end loop;
+      return To_Unbounded_String ("");
+   end Day4_1;
+
+   function Day4_2 return Unbounded_String is
+      F : File_Type;
+      Input : String (1..8);
+      Length : Integer;
+      Hash : GNAT.MD5.Message_Digest;
+      Message : Unbounded_String;
+   begin
+      Open (F, In_File, "../input/2015/04.txt");
+      Get_Line (F, Input, Length);
+      Close (F);
+      for I in 0..Positive'Last loop
+         Message := To_Unbounded_String (Input);
+         Append (Message, Ada.Strings.Fixed.Trim(I'Image, Ada.Strings.Left));
+         Hash := GNAT.MD5.Digest (To_String(Message));
+         if Hash (1..6) = "000000" then
+            return To_Unbounded_String (I'Image);
+         end if;
+      end loop;
+      return To_Unbounded_String ("");
+   end Day4_2;
 
 end Year2015;

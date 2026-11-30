@@ -2,6 +2,7 @@ with Ada.Text_IO; use Ada.Text_IO;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 with Helpers;
 with Year2015;
+with Ada.Strings.Fixed; use Ada.Strings.Fixed;
 
 procedure AoC is
    type Year_Index is range 1..1;
@@ -25,9 +26,9 @@ begin
          Put ("Day ");
          Put (Day_Number'Image);
          Put (": Part 1: ");
-         Put (To_String(Day.Part_1.all));
+         Put (Tail(Source => To_String(Day.Part_1.all), Count => 12, Pad => ' '));
          Put ("  Part 2: ");
-         Put_Line (To_String(Day.Part_2.all));
+         Put_Line (Tail(Source => To_String(Day.Part_2.all), Count => 12, Pad => ' '));
       end loop;
    end loop;
 end AoC;
