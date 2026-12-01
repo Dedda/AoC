@@ -5,11 +5,14 @@ import Utils
 import Years
 
 import qualified Data.List as List
+import qualified Data.Set as Set
+import qualified Data.List.Split as Split
 
 year :: Year
 year = Year { number = 2015, days = [
     Day day1_1 day1_2,
-    Day day2_1 day2_2
+    Day day2_1 day2_2,
+    Day day3_1 day3_2
 ] }
 
 day1_1 :: Part
@@ -43,3 +46,21 @@ day2_2 input = show $ (sum bow) + (sum ribbon)
         boxSides = map List.sort $ map sides boxes
         bow = map List.product boxSides
         ribbon = map (2 *) $ map sum $ map (take 2) boxSides
+
+day3_1 :: Part
+day3_1 input = show $ length unique
+    where
+        directions = map readDirection2D input
+        start = (Point2D 0 0, [])
+        folder = \(p, a) d -> (move2d d p, (p:a))
+        (_, points) = foldl folder start directions
+        unique = Set.fromList points
+
+day3_2 :: Part
+day3_2 input = show $ length unique
+    where
+        directions = Split.chunksOf 2 $ map readDirection2D (Utils.trim input)
+        start = (Point2D 0 0, Point2D 0 0, [])
+        folder = \(santa, robot, acc) [ds, dr] -> (move2d ds santa, move2d dr robot, (robot:santa:acc)) -- expecting input to always be correct
+        (_, _, points) = foldl folder start directions
+        unique = Set.fromList points
