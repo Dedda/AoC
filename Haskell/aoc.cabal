@@ -64,14 +64,16 @@ executable aoc
     other-modules:
         Utils,
         Years,
-        Year2015
+        Year2015,
+        Year2026
 
     -- LANGUAGE extensions used by modules in this package.
     -- other-extensions:
 
     -- Other library packages from which modules are imported.
     build-depends:    base ^>=4.22.0.0,
-                      text ^>=2.1.3
+                      text ^>=2.1.3,
+                      containers ^>=0.8
 
     -- Directories containing source files.
     hs-source-dirs:   app

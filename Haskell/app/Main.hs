@@ -2,6 +2,7 @@ module Main (main) where
 
 import Years
 import qualified Year2015
+import qualified Year2026
 
 main :: IO ()
 main = mainLoop years
@@ -13,5 +14,5 @@ mainLoop (year:rest) = do
         mainLoop rest
 
 years :: [Year]
-years = [Year2015.year]
+years = [Year2015.year, Year2026.year]
 
