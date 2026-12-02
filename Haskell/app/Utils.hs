@@ -12,3 +12,6 @@ firstLine = headDefault "" .  lines
 trim :: String -> String
 trim = f . f
    where f = reverse . dropWhile isSpace
+
+rotate :: Int -> [a] -> [a]
+rotate n xs = take (length xs) (drop n (cycle xs))
