@@ -1,7 +1,4 @@
 use itertools::Itertools;
-use std::collections::HashMap;
-use std::ops::Index;
-use std::str::FromStr;
 
 static INPUT: &str = include_str!("../../../input/2026/02.txt");
 static PATTERN: &str = "roygbv";
