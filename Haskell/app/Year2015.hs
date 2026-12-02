@@ -7,12 +7,17 @@ import Years
 import qualified Data.List as List
 import qualified Data.Set as Set
 import qualified Data.List.Split as Split
+import Data.ByteString (ByteString)
+import qualified Data.ByteString.Char8 as C
+import Data.ByteArray.Encoding
+import qualified Crypto.Hash.MD5 as MD5
 
 year :: Year
 year = Year { number = 2015, days = [
     Day day1_1 day1_2,
     Day day2_1 day2_2,
-    Day day3_1 day3_2
+    Day day3_1 day3_2,
+    Day day4_1 day4_2
 ] }
 
 day1_1 :: Part
@@ -64,3 +69,32 @@ day3_2 input = show $ length unique
         folder = \(santa, robot, acc) [ds, dr] -> (move2d ds santa, move2d dr robot, (robot:santa:acc)) -- expecting input to always be correct
         (_, _, points) = foldl folder start directions
         unique = Set.fromList points
+
+day4_1 :: Part
+--day4_1 input = show $ (length filtered) + 1
+day4_1 input = show $ countUntilHashWithPrefix "00000" input
+--    where
+--        nums = [0..] :: [Int]
+--        line = firstLine input
+--        hashed = map (\n -> md5Hash (line ++ (show n))) nums
+--        fitting = List.isPrefixOf "00000"
+--        filtered = List.takeWhile (not . fitting) hashed
+
+day4_2 :: Part
+day4_2 input = show $ countUntilHashWithPrefix "000000" input
+
+countUntilHashWithPrefix :: String -> String -> Int
+countUntilHashWithPrefix prefix input = length filtered
+    where
+        nums = [0..] :: [Int]
+        line = firstLine input
+        hashed = map (\n -> md5Hash (line ++ (show n))) nums
+        fitting = List.isPrefixOf prefix
+        filtered = List.takeWhile (not . fitting) hashed
+
+md5Hash :: String -> String
+md5Hash input = C.unpack hex
+    where
+        bytes = C.pack input      :: ByteString
+        digest = MD5.hash bytes
+        hex = convertToBase Base16 digest  :: ByteString
