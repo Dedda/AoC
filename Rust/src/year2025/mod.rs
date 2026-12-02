@@ -6,6 +6,7 @@ pub mod day03;
 pub mod day04;
 pub mod day05;
 pub mod day06;
+pub mod day07;
 
 pub static YEAR: Year = Year{
     number: 2025,
@@ -16,5 +17,6 @@ pub static YEAR: Year = Year{
         Day(day04::part_1, day04::part_2),
         Day(day05::part_1, day05::part_2),
         Day(day06::part_1, day06::part_2),
+        Day(day07::part_1, day07::part_2),
     ],
 };
