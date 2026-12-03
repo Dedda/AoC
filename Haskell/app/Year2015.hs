@@ -71,14 +71,7 @@ day3_2 input = show $ length unique
         unique = Set.fromList points
 
 day4_1 :: Part
---day4_1 input = show $ (length filtered) + 1
 day4_1 input = show $ countUntilHashWithPrefix "00000" input
---    where
---        nums = [0..] :: [Int]
---        line = firstLine input
---        hashed = map (\n -> md5Hash (line ++ (show n))) nums
---        fitting = List.isPrefixOf "00000"
---        filtered = List.takeWhile (not . fitting) hashed
 
 day4_2 :: Part
 day4_2 input = show $ countUntilHashWithPrefix "000000" input

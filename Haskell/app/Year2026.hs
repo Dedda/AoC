@@ -1,5 +1,6 @@
 module Year2026 where
 
+import Geom
 import Utils
 import Years
 
@@ -13,7 +14,8 @@ year = Year {
     number = 2026,
     days = [
         Day day1_1 day1_2,
-        Day day2_1 day2_2
+        Day day2_1 day2_2,
+        Day day3_1 day3_2
     ]
 }
 
@@ -71,3 +73,37 @@ step pos c = pos + walked + 1
     where
         skipped = drop pos day2ColorCycle
         walked = length $ takeWhile (/= c) skipped
+
+day3_1 :: Part
+day3_1 input = show $ length filtered
+    where
+        forest = lines input
+        size = length forest
+        startPoints = [(Point2D x y) | x <- [0..size-1], y <- [0..size-1]]
+        squares = concat $ map (squares3_1 size) startPoints
+        checkPoint (Point2D x y) = ((forest !! y) !! x) == '#'
+        check ((Point2D x1 y1), (Point2D x2 y2)) = all checkPoint [Point2D x1 y1, Point2D x1 y2, Point2D x2 y1, Point2D x2 y2]
+        filtered = filter check squares
+
+squares3_1 :: Int -> Point2D -> [(Point2D, Point2D)]
+squares3_1 size origin@(Point2D x y) = map toSquare [1..(size - (max x y))-1]
+    where
+        toSquare s = (origin, (Point2D (x+s) (y+s)))
+
+day3_2 :: Part
+day3_2 input = show $ length filtered
+    where
+        forest = lines input
+        size = length forest
+        origins = [(Point2D x y) | x <- [0..size-1], y <- [0..size-1]]
+        squares = concat $ map (squares3_2 size) origins
+        checkPoint (Point2D x y) = ((forest !! y) !! x) == '#'
+        check points = all checkPoint points
+        filtered = filter check squares
+
+squares3_2 :: Int -> Point2D -> [[Point2D]]
+squares3_2 size (Point2D x y) = concat $ map squaresForSize areaSizes
+    where
+        maxSize = size - (max x y)
+        areaSizes = [1..maxSize-1]
+        squaresForSize areaSize = map (\offset ->[Point2D (x+offset) y, Point2D (x+areaSize) (y+offset), Point2D (x+areaSize-offset) (y+areaSize), Point2D x (y+areaSize-offset)]) [0..areaSize-1]
