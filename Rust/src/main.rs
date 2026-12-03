@@ -2,6 +2,7 @@ mod year2015;
 mod year2020;
 mod year2025;
 mod year2026;
+mod util;
 
 fn main() {
     run_year(&year2015::YEAR);
