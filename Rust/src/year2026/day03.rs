@@ -19,8 +19,6 @@ fn p1(input: &str) -> usize {
         .filter(|(x1, y1, x2, y2)| {
             forest[*y1][*x1] == '#' && forest[*y2][*x2] == '#' && forest[*y1][*x2] == '#' && forest[*y2][*x1] == '#'
         })
-        // .sorted()
-        // .dedup()
         .count()
 }
 
