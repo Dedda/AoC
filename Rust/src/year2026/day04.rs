@@ -29,7 +29,7 @@ fn find_least_commands(line: &str) -> usize {
                 return false;
             }
         }
-        return true;
+        true
     }).unwrap()
 }
 

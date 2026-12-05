@@ -2,6 +2,7 @@ mod day01;
 mod day02;
 mod day03;
 mod day04;
+mod day05;
 
 use crate::{Day, Year};
 
@@ -12,5 +13,6 @@ pub static YEAR: Year = Year{
         Day(day02::part_1, day02::part_2),
         Day(day03::part_1, day03::part_2),
         Day(day04::part_1, day04::part_2),
+        Day(day05::part_1, day05::part_2),
     ],
 };

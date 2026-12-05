@@ -15,7 +15,8 @@ year = Year {
     days = [
         Day day1_1 day1_2,
         Day day2_1 day2_2,
-        Day day3_1 day3_2
+        Day day3_1 day3_2,
+        Day day4_1 day4_2
     ]
 }
 
@@ -106,4 +107,30 @@ squares3_2 size (Point2D x y) = concat $ map squaresForSize areaSizes
     where
         maxSize = size - (max x y)
         areaSizes = [1..maxSize-1]
-        squaresForSize areaSize = map (\offset ->[Point2D (x+offset) y, Point2D (x+areaSize) (y+offset), Point2D (x+areaSize-offset) (y+areaSize), Point2D x (y+areaSize-offset)]) [0..areaSize-1]
+        squaresForSize areaSize = map (\offset -> [Point2D (x+offset) y, Point2D (x+areaSize) (y+offset), Point2D (x+areaSize-offset) (y+areaSize), Point2D x (y+areaSize-offset)]) [0..areaSize-1]
+
+day4_1 :: Part
+day4_1 input = show $ sum $ map leastCommands4 $ lines input
+
+day4_2 :: Part
+day4_2 input = show $ leastCommands4 $ concat $ lines input
+
+leastCommands4 :: String -> Int
+leastCommands4 input = head $ filter (isMatch4 input) [1..(length input)]
+
+isMatch4 :: String -> Int -> Bool
+isMatch4 input modLength = snd $ foldl matchFolder4 (start, True) (zip [0..] input)
+    where
+        start = take modLength (repeat '?')
+
+matchFolder4 :: (String, Bool) -> (Int, Char) -> (String, Bool)
+matchFolder4 (_, False) _ = ([], False)
+matchFolder4 (chars, True) (i, c)
+    | prev == '?'               = (replaced, True)
+    | (c /= '?' && prev /= c)   = ([], False)
+    | otherwise                 = (chars, True)
+    where
+        charIndex = mod i $ length chars
+        prev = chars !! charIndex
+        (part1, _:part2) = splitAt charIndex chars
+        replaced = part1 ++ (c : part2)

@@ -14,5 +14,8 @@ mainLoop (year:rest) = do
         mainLoop rest
 
 years :: [Year]
-years = [Year2015.year, Year2026.year]
+years = [
+    Year2015.year,
+    Year2026.year
+    ]
 
